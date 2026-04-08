@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery</title>
+
+<style>
+* { box-sizing: border-box; margin:0; padding:0; font-family: Arial; }
+body { background:#111; color:#eee; overflow-x:hidden; }
+h1,h2 { text-align:center; color:#fff; margin:20px 0; }
+a { color:#fff; text-decoration:none; }
+a:hover { color:#ccc; }
+
+#bg {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  z-index:-1;
+}
+
+header {
+  display:flex;
+  justify-content: space-between;
+  padding:15px 30px;
+  background: rgba(0,0,0,0.7);
+  position: sticky;
+  top:0;
+}
+.logo { color:#fff; font-size:24px; }
+nav a { margin-left:20px; font-weight:bold; transition:.3s; }
+nav a:hover { transform: scale(1.1); }
+
+section { padding:80px 20px; }
+
+/* PHOTOS */
+.gallery-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap:20px;
+  max-width:1000px;
+  margin:30px auto;
+}
+.gallery-grid img {
+  width:100%;
+  border-radius:12px;
+  transition:.3s;
+  box-shadow:0 0 10px #fff;
+}
+.gallery-grid img:hover {
+  transform: scale(1.05);
+  box-shadow:0 0 25px #fff, 0 0 50px #ccc;
+}
+
+/* VIDEOS */
+.video-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+  max-width:1000px;
+  margin:30px auto;
+}
+
+.video-item video {
+  width:100%;
+  border-radius:12px;
+  box-shadow:0 0 10px #fff;
+  transition:.3s;
+}
+.video-item video:hover {
+  transform: scale(1.03);
+  box-shadow:0 0 25px #fff, 0 0 50px #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <h2 class="logo">My Portfolio.</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="projects.html">Projects</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section>
+<h1>Something I Like</h1>
+
+<!-- PHOTOS -->
+<h2>Photos</h2>
+<div class="gallery-grid">
+  <img src="images/avatar.jpg">
+  <img src="images/Avatar (2).jpg">
+  <img src="images/anime.png">
+</div>
+
+<!-- VIDEOS -->
+<h2> Random Videos</h2>
+<div class="video-grid">
+
+  <!-- VIDEO 1 -->
+  <div class="video-item">
+    <video controls poster="images/ava.png">
+      <source src="videos/avatar.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <!-- VIDEO 2 -->
+  <div class="video-item">
+    <video controls poster="images/dance.png">
+      <source src="videos/cutteryt.mp4" type="video/mp4">
+    </video>
+  </div>
+
+</div>
+
+</section>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let particles=[];
+for(let i=0;i<100;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    size:Math.random()*3,
+    speed:Math.random()*1
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    p.y += p.speed;
+    if(p.y > canvas.height) p.y=0;
+    ctx.fillStyle="#fff";
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>

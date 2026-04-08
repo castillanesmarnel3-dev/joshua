@@ -1,0 +1,177 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* BODY */
+body {
+  background: #0a0a0a;
+  color: #e5e5e5;
+  overflow: hidden; /* fixes unwanted scroll */
+}
+
+/* VIDEO BACKGROUND */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.15; /* subtle only */
+  z-index: -2;
+}
+
+/* DARK OVERLAY */
+body::after {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+/* NAVBAR */
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(20,20,20,0.6);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #333;
+}
+
+/* LOGO */
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+/* NAV */
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: #aaa;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+/* SIMPLE GLOW EFFECT */
+nav a:hover {
+  color: #fff;
+  text-shadow: 0 0 5px #fff;
+}
+
+/* HERO */
+.home {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 80px;
+}
+
+.home h1 {
+  font-size: 55px;
+  color: #fff;
+}
+
+.home h3 {
+  font-size: 20px;
+  color: #aaa;
+  margin: 10px 0;
+}
+
+.home p {
+  font-size: 14px;
+  color: #888;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: 1px solid #fff;
+  color: white;
+  text-decoration: none;
+  width: fit-content;
+  transition: 0.3s;
+}
+
+/* SOFT GLOW BUTTON */
+.btn:hover {
+  background: white;
+  color: black;
+  box-shadow: 0 0 10px white;
+}
+
+/* SECTIONS (OTHER PAGES) */
+section {
+  padding: 120px 60px;
+}
+
+/* FIX CONTENT WIDTH */
+section, .home {
+  max-width: 1200px;
+}
+
+/* CARDS */
+ul li, .project {
+  background: #111;
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid #333;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+  border: 1px solid #333;
+  margin-top: 10px;
+}
+
+/* FORM */
+input, textarea {
+  width: 300px;
+  padding: 10px;
+  margin: 10px 0;
+  background: #111;
+  border: 1px solid #333;
+  color: white;
+}
+
+button {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: white;
+  color: black;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}

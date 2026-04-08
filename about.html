@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <style>
+    /* ---------- Global ---------- */
+    * { box-sizing: border-box; margin:0; padding:0; font-family: 'Arial', sans-serif; }
+    body, html { width: 100%; height: 100%; background: #111; overflow-x: hidden; color: #eee; }
+    h1,h2,h3 { color: #fff; text-align: center; margin-bottom: 20px; }
+    p { color: #ccc; max-width: 800px; margin: auto; line-height: 1.6; }
+    a { text-decoration: none; color: #fff; }
+    a:hover { color: #ccc; }
+
+    /* ---------- Canvas Background ---------- */
+    #bg { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-1; }
+
+    /* ---------- Header / Nav ---------- */
+    header { display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; background: rgba(0,0,0,0.7); position: sticky; top:0; z-index:10; }
+    .logo { font-size: 24px; font-weight: bold; color:#fff; }
+    nav a { margin-left: 20px; font-weight: bold; transition:0.3s; }
+    nav a:hover { color:#ccc; transform: scale(1.1); }
+
+    /* ---------- Page Section ---------- */
+    .page { padding: 100px 20px; max-width: 1200px; margin:auto; }
+
+    /* ---------- About Boxes ---------- */
+    .about-boxes { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top:50px; }
+    .box { background:#222; padding:25px; border-radius:15px; min-width:250px; text-align:center; box-shadow: 0 0 10px #fff; transition:0.3s; }
+    .box:hover { box-shadow:0 0 25px #fff, 0 0 50px #ccc; transform: translateY(-5px); }
+    .box h3 { margin-bottom:10px; color:#fff; }
+    .box p { color:#ccc; }
+
+    /* ---------- Timeline / Extra Info ---------- */
+    .timeline { max-width: 800px; margin:50px auto; background:#222; border-radius:15px; padding:20px; box-shadow:0 0 10px #fff; }
+    .timeline h3 { color:#fff; margin-bottom:10px; }
+    .timeline p { color:#ccc; margin-bottom:15px; }
+    .timeline:hover { box-shadow:0 0 25px #fff,0 0 50px #ccc; transform: scale(1.02); }
+
+  </style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+  <h2 class="logo">My Portfolio.</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="skills.html">Skills</a>
+    <a href="projects.html">Projects</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="page">
+  <h1>About Me</h1>
+  <p>Hello! I'm [Your Name], an IT student passionate about building modern, responsive, and interactive websites. I love experimenting with design, animations, and smooth user experiences. My goal is to create portfolios and apps that not only work but also look insane yet elegant.</p>
+
+  <!-- ---------- About Boxes ---------- -->
+  <div class="about-boxes">
+    <div class="box">
+      <h3>Hobbies</h3>
+      <p>Coding, Gaming, Photography, Designing</p>
+    </div>
+    <div class="box">
+      <h3>Education</h3>
+      <p>Bachelor in IT / Web Development</p>
+    </div>
+    <div class="box">
+      <h3>Passion</h3>
+      <p>Creating modern UI/UX experiences and learning new tech.</p>
+    </div>
+    <div class="box">
+      <h3>Experience</h3>
+      <p>Building websites and projects as a student developer.</p>
+    </div>
+  </div>
+
+  <!-- ---------- Timeline / Extra Info ---------- -->
+  <div class="timeline">
+    <h3>My Journey</h3>
+    <p><strong>2023:</strong> Started learning HTML, CSS, JavaScript.</p>
+    <p><strong>2024:</strong> Built first fully responsive portfolio website.</p>
+    <p><strong>2025:</strong> Learned animations, canvas, and particle effects.</p>
+    <p><strong>Now:</strong> Creating insane, sleek, and minimal glowing portfolios.</p>
+  </div>
+</section>
+
+<script>
+  // Canvas particles background
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particlesArray;
+  const colors = ['#fff','#ccc','#aaa'];
+
+  class Particle {
+    constructor(x, y, size, color, weight) {
+      this.x = x;
+      this.y = y;
+      this.size = size;
+      this.color = color;
+      this.weight = weight;
+    }
+    draw() {
+      ctx.fillStyle = this.color;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+      ctx.fill();
+    }
+    update() {
+      this.y += this.weight;
+      this.x += Math.sin(this.y * 0.01);
+      if(this.y > canvas.height){
+        this.y = 0 - this.size;
+        this.x = Math.random() * canvas.width;
+      }
+      this.draw();
+    }
+  }
+
+  function init() {
+    particlesArray = [];
+    for(let i=0;i<100;i++){
+      let size = Math.random()*3+1;
+      let x = Math.random()*canvas.width;
+      let y = Math.random()*canvas.height;
+      let color = colors[Math.floor(Math.random()*colors.length)];
+      let weight = Math.random()*1+0.5;
+      particlesArray.push(new Particle(x,y,size,color,weight));
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(let i=0;i<particlesArray.length;i++){
+      particlesArray[i].update();
+    }
+    requestAnimationFrame(animate);
+  }
+
+  init();
+  animate();
+
+  window.addEventListener('resize',()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    init();
+  });
+</script>
+
+</body>
+</html>

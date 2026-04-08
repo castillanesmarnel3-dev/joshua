@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial;}
+body{background:#111;color:#eee;}
+#bg{position:fixed;width:100%;height:100%;z-index:-1;}
+
+header{display:flex;justify-content:space-between;padding:15px 30px;background:rgba(0,0,0,0.7);}
+nav a{margin-left:20px;color:#fff;text-decoration:none;font-weight:bold;}
+
+.page{padding:80px 20px;text-align:center;}
+
+.projects{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+margin-top:30px;
+}
+
+.project{
+background:#222;
+padding:20px;
+border-radius:12px;
+width:280px;
+box-shadow:0 0 10px #fff;
+transition:.3s;
+}
+.project:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px #fff;
+}
+
+.project img{
+width:100%;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.project h3{margin:10px 0;}
+.project p{color:#ccc;font-size:14px;}
+
+.btn{
+display:inline-block;
+margin-top:10px;
+padding:8px 15px;
+background:#fff;
+color:#111;
+border-radius:8px;
+text-decoration:none;
+font-weight:bold;
+}
+.btn:hover{
+background:#ccc;
+box-shadow:0 0 10px #fff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+<h2 style="color:#fff;">My Portfolio.</h2>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="skills.html">Skills</a>
+<a href="projects.html">Projects</a>
+<a href="gallery.html">Gallery</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section class="page">
+<h1>My Projects </h1>
+
+
+
+<h1> just example </h1>
+<div class="projects">
+
+<div class="project">
+<img src="images/avatar.jpg">
+<h3>Waste Report PH</h3>
+<p>A system for reporting illegal waste with user-friendly interface.</p>
+<a href="#" class="btn">View</a>
+</div>
+
+<div class="project">
+<img src="images/Avatar (2).jpg">
+<h3>Gasoline Monitoring</h3>
+<p>Track fuel usage and expenses efficiently.</p>
+<a href="#" class="btn">View</a>
+</div>
+
+<div class="project">
+<img src="images/dragon.jpg">
+<h3>Portfolio Website</h3>
+<p>Modern responsive personal portfolio design.</p>
+<a href="#" class="btn">View</a>
+</div>
+
+</div>
+
+</section>
+
+<script>
+const c=document.getElementById('bg');
+const x=c.getContext('2d');
+c.width=innerWidth;
+c.height=innerHeight;
+
+let p=[];
+for(let i=0;i<100;i++){
+p.push({x:Math.random()*c.width,y:Math.random()*c.height,s:Math.random()*3,v:Math.random()});
+}
+
+function a(){
+x.clearRect(0,0,c.width,c.height);
+p.forEach(e=>{
+e.y+=e.v;
+if(e.y>c.height)e.y=0;
+x.fillStyle="#fff";
+x.beginPath();
+x.arc(e.x,e.y,e.s,0,Math.PI*2);
+x.fill();
+});
+requestAnimationFrame(a);
+}
+a();
+</script>
+
+</body>
+</html>
